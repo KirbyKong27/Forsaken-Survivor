@@ -170,15 +170,15 @@ local IDS = {
 	DYNA_IDLE_VARIANT_ID = "rbxassetid://139153670051528",
 	DYNA_WALK_ID = "rbxassetid://106287128480945",
 	DYNA_RUN_ID = "rbxassetid://125909668041520",
-	NOLI_IDLE_ID = "rbxassetid://124860156114154",
-	NOLI_WALK_ID = "rbxassetid://106597026533246",
-	NOLI_RUN_ID = "rbxassetid://133382376250913",
+	NOLI_IDLE_ID = "rbxassetid://95978379296081",
+	NOLI_WALK_ID = "rbxassetid://138496644281052",
+	NOLI_RUN_ID = "rbxassetid://73216105239543",
 	ONEX_IDLE_ID = "rbxassetid://103287865868698",
 	ONEX_WALK_ID = "rbxassetid://133439842309557",
 	ONEX_RUN_ID = "rbxassetid://87237043107505",
-	JOHNDOE_IDLE_ID = "rbxassetid://89979788176345",
-	JOHNDOE_WALK_ID = "rbxassetid://132258735583786",
-	JOHNDOE_RUN_ID = "rbxassetid://120189095601521",
+	JOHNDOE_IDLE_ID = "rbxassetid://72351176155606",
+	JOHNDOE_WALK_ID = "rbxassetid://133890178481870",
+	JOHNDOE_RUN_ID = "rbxassetid://88426421090556",
 	BLUE_BLUR_IDLE_ID = "rbxassetid://137888559242342",
 	BLUE_BLUR_IDLE_VARIANT_ID = "rbxassetid://138572111742301",
 	BLUE_BLUR_WALK_ID = "rbxassetid://76230232889477",
@@ -331,6 +331,11 @@ local IDS = {
 	DOORS_IDLE_VARIANT_ID = "rbxassetid://120973520906166",
 	DOORS_WALK_ID = "rbxassetid://72941214956224",
 	DOORS_RUN_ID = "rbxassetid://108114454201614",
+	-- Admin Noli
+	ADMIN_NOLI_IDLE_ID = "rbxassetid://89762465458460",
+	ADMIN_NOLI_IDLE_VARIANT_ID = "rbxassetid://123082323098968",
+	ADMIN_NOLI_WALK_ID = "rbxassetid://130753086990438",
+	ADMIN_NOLI_RUN_ID = "rbxassetid://89029330025813",
 	-- Emotes
 	SQUINGLE_ID = "rbxassetid://137421579830901",
 	ADDENDUM_ID = "rbxassetid://121924019901219",
@@ -476,6 +481,11 @@ local IDS = {
 	THOUGHT_I_WAS_DEAD_ID = "rbxassetid://75969612057689",
 	CHAOTIC_BOOGIE_ID = "rbxassetid://97525997977847",
 	PARROT_DANCE_ID = "rbxassetid://101810746304426",
+	JUMPER_DANCE_ID = "rbxassetid://86382949901164",
+	BOUNCY_WALK_ID = "rbxassetid://129111459926370",
+	VIRTUAL_INSANITY_ID = "rbxassetid://106312438810194",
+	BIG_BACK_BOUNCE_ID = "rbxassetid://119726716910614",
+	BUDGET_CRAWL_ID = "rbxassetid://103411469959131",
 }
 
 -- ============================================================
@@ -529,13 +539,14 @@ local IDLE_VARIANTS = {
 	[IDS.R6MODERNV2_IDLE_ID] = IDS.R6MODERNV2_IDLE_VARIANT_ID,
 	[IDS.R6MODERNIZEDV2_IDLE_ID] = IDS.R6MODERNIZEDV2_IDLE_VARIANT_ID,
 	[IDS.GTAVMALE_IDLE_ID] = IDS.GTAVMALE_IDLE_VARIANT_ID,
-	-- Injured idle variants (these were missing, so injured idles never got variants)
+	-- Injured idle variants
 	[IDS.INJURED_DEFAULT2_IDLE_ID] = IDS.INJURED_DEFAULT2_IDLE_VARIANT_ID,
 	[IDS.INJURED_DEFAULT3_IDLE_ID] = IDS.INJURED_DEFAULT3_IDLE_VARIANT_ID,
 	[IDS.INJURED_DEFAULT4_IDLE_ID] = IDS.INJURED_DEFAULT4_IDLE_VARIANT_ID,
 	-- Survivor R6 / Doors (Foundation)
 	[IDS.SURVIVOR_R6_IDLE_ID] = IDS.SURVIVOR_R6_IDLE_VARIANT_ID,
 	[IDS.DOORS_IDLE_ID] = IDS.DOORS_IDLE_VARIANT_ID,
+	[IDS.ADMIN_NOLI_IDLE_ID] = IDS.ADMIN_NOLI_IDLE_VARIANT_ID,
 }
 
 -- ============================================================
@@ -551,7 +562,7 @@ local ANIM_LIBRARY = {
 		{ name = "Shy", id = "rbxassetid://134305047738024" },
 		{ name = "C00LKIDD", id = "rbxassetid://92946600983329" },
 		{ name = "Old R15", id = "rbxassetid://119325894749018" },
-		{ name = "Noli", id = "rbxassetid://124860156114154" },
+		{ name = "Noli", id = "rbxassetid://95978379296081" },
 		{ name = "Injured", id = "rbxassetid://90685886162807" },
 		{ name = "Two Time Crouching", id = "rbxassetid://120943636070660" },
 		{ name = "Nosferatu", id = "rbxassetid://129243618391641" },
@@ -592,7 +603,7 @@ local ANIM_LIBRARY = {
 		{ name = "TSB", id = "rbxassetid://120981820197951" },
 		{ name = "Neutral", id = "rbxassetid://134153668148454" },
 		{ name = "Dyna", id = "rbxassetid://109134950565365" },
-		{ name = "John Doe", id = "rbxassetid://89979788176345" },
+		{ name = "John Doe", id = "rbxassetid://72351176155606" },
 		{ name = "Blue Blur", id = "rbxassetid://137888559242342" },
 		{ name = "Ultimate Life Form", id = "rbxassetid://105489916610475" },
 		{ name = "Super Sonic", id = "rbxassetid://115431596215570" },
@@ -632,6 +643,7 @@ local ANIM_LIBRARY = {
 		{ name = "BBN", id = "rbxassetid://130192584268621" },
 		{ name = "Survivor R6", id = IDS.SURVIVOR_R6_IDLE_ID },
 		{ name = "Doors (Foundation)", id = IDS.DOORS_IDLE_ID },
+		{ name = "Admin Noli", id = IDS.ADMIN_NOLI_IDLE_ID },
 	},
 	walk = {
 		{ name = "Default", id = "rbxassetid://79415540894036" },
@@ -647,9 +659,9 @@ local ANIM_LIBRARY = {
 		{ name = "Chud", id = "rbxassetid://85887415033585" },
 		{ name = "Float", id = "rbxassetid://84988218571738" },
 		{ name = "Tall", id = "rbxassetid://100019669366103" },
-		{ name = "John Doe", id = "rbxassetid://132258735583786" },
+		{ name = "John Doe", id = "rbxassetid://133890178481870" },
 		{ name = "Injured", id = "rbxassetid://101924559363550" },
-		{ name = "Noli", id = "rbxassetid://106597026533246", speed = 1.3 },
+		{ name = "Noli", id = "rbxassetid://138496644281052", speed = 1.3 },
 		{ name = "Styleized", id = "rbxassetid://117819103741451" },
 		{ name = "Reimagined", id = "rbxassetid://123533380863569" },
 		{ name = "Crafter", id = "rbxassetid://82574126079642" },
@@ -701,6 +713,7 @@ local ANIM_LIBRARY = {
 		{ name = "BBN", id = "rbxassetid://81802706102899" },
 		{ name = "Survivor R6", id = IDS.SURVIVOR_R6_WALK_ID },
 		{ name = "Doors (Foundation)", id = IDS.DOORS_WALK_ID },
+		{ name = "Admin Noli", id = IDS.ADMIN_NOLI_WALK_ID },
 	},
 	run = {
 		{ name = "Default", id = "rbxassetid://108891884872744" },
@@ -722,9 +735,9 @@ local ANIM_LIBRARY = {
 		{ name = "Float", id = "rbxassetid://84988218571738" },
 		{ name = "Chase", id = "rbxassetid://82260970223217" },
 		{ name = "Tall", id = "rbxassetid://134010853417610" },
-		{ name = "John Doe", id = "rbxassetid://120189095601521", speed = 1.33 },
+		{ name = "John Doe", id = "rbxassetid://88426421090556", speed = 1.3 },
 		{ name = "Injured", id = "rbxassetid://101924559363550" },
-		{ name = "Noli", id = "rbxassetid://133382376250913", speed = 2 },
+		{ name = "Noli", id = "rbxassetid://73216105239543", speed = 1.5 },
 		{ name = "Jog", id = "rbxassetid://107994680200921", speed = 2.3 },
 		{ name = "Goofy Zombie", id = "rbxassetid://137251912093279", speed = 3 },
 		{ name = "I WANNA RUN AWAY", id = "rbxassetid://78510387198062", speed = 2.6 },
@@ -779,6 +792,7 @@ local ANIM_LIBRARY = {
 		{ name = "BBN", id = "rbxassetid://79725699626716", speed = 1 },
 		{ name = "Survivor R6", id = IDS.SURVIVOR_R6_RUN_ID, speed = 1.2 },
 		{ name = "Doors (Foundation)", id = IDS.DOORS_RUN_ID, speed = 1.3 },
+		{ name = "Admin Noli", id = IDS.ADMIN_NOLI_RUN_ID, speed = 1 },
 	},
 }
 
@@ -834,7 +848,6 @@ local savedLIVE = { idle = nil, walk = nil, run = nil }
 local reverseBackwards = true
 local footstepsEnabled = false
 local runBaseSpeed = 3
-getgenv().ForsakenTilt = true
 
 -- ============================================================
 -- IDLE VARIANT TIMING SYSTEM
@@ -1437,8 +1450,7 @@ local function addToggleRow(y, labelText, startOn, onChange)
 end
 
 addToggleRow(335, "Reverse Backwards Anims:", reverseBackwards, function(v) reverseBackwards = v end)
-addToggleRow(375, "Directional Tilt:", getgenv().ForsakenTilt, function(v) getgenv().ForsakenTilt = v end)
-addToggleRow(415, "Footsteps:", footstepsEnabled, function(v) footstepsEnabled = v end)
+addToggleRow(375, "Footsteps:", footstepsEnabled, function(v) footstepsEnabled = v end)
 
 local closeSettings = ins("TextButton")
 closeSettings.Size = ud2(0, 80, 0, 30)
@@ -1554,7 +1566,9 @@ local function addLogEntry(title, text, color)
 	textLabel.Parent = padding
 end
 
-addLogEntry("🆕 v3.4 - Survivor R6 + Doors Packs, Settings Toggles", "Added Survivor R6 and Doors (Foundation) packs\nAdded 8 new emotes\nAdded Reverse Backwards Anims setting (walk/run)\nAdded Directional Tilt and Footsteps toggles", c3(100, 255, 200))
+addLogEntry("🆕 v3.7 - Noli / John Doe Updates + Admin Noli", "Updated Noli and John Doe idle, walk, and run IDs (Noli run speed 1.5, John Doe run speed 1.3)\nAdded Admin Noli pack (idle with variant, walk, run)", c3(100, 255, 200))
+addLogEntry("🆕 v3.6 - Traversal Emotes", "Added Bouncy Walk, Kazotsky Kick, Virtual Insanity, Big Back Bounce, Budget Crawl (move you forward while playing)\nAdded Jumper Dance emote", c3(100, 255, 200))
+addLogEntry("🆕 v3.4 - Survivor R6 + Doors Packs, Settings Toggles", "Added Survivor R6 and Doors (Foundation) packs\nAdded 8 new emotes\nAdded Reverse Backwards Anims setting (walk/run)\nAdded Directional Tilt and Footsteps toggles\nFootsteps now fully client-side with sound data embedded", c3(100, 255, 200))
 addLogEntry("🆕 v3.3 - BBN Pack + Injured Idle Variant Fix", "Added BBN animation pack (Idle, Walk, Run; run speed 1)\nFixed injured idle variants never playing (missing from variant map)\nFixed nil-reference errors on LOG, Hide HUD, and max stamina box", c3(100, 255, 200))
 addLogEntry("🆕 v3.2 - Idle Variant Timing Restored", "Reverted the Roblox-style 50/50 idle variant randomization.\n\nNew behavior:\n• Stand still for 7–8 seconds → idle variant plays\n• Variant plays for 6–7 seconds, then stops\n• Returns to the primary idle\n• Repeats while continuously idle", c3(255, 220, 100))
 addLogEntry("🆕 v3.1 - New Packs + Emotes", "Added Helper Bot, R6 Modern v2, R6 Jolly, R6 Modernized v2, GTA V Male packs\nAdded SpongBob, Nervy, Machine Love emotes", c3(100, 255, 200))
@@ -2541,6 +2555,58 @@ end
 -- ============================================================
 local emoteButtons = {}
 
+-- ============================================================
+-- TRAVERSAL EMOTES (move you forward while playing, at a fixed WalkSpeed)
+-- ============================================================
+local KAZOTSKY_KICK_IDS = {
+	"rbxassetid://132428995449778",
+	"rbxassetid://105046926550904",
+	"rbxassetid://75194655198994",
+	"rbxassetid://96201276285647",
+}
+
+local function playTraversalEmote(animId, moveSpeed)
+	local c = lp.Character
+	local h = c and c:FindFirstChildOfClass("Humanoid")
+	local a = h and h:FindFirstChildOfClass("Animator")
+	if not a then return end
+	clearCa()
+	ef.Visible = false
+	stop_s(a)
+	local t = loadAnim(a, animId)
+	ca = t
+	t.Looped = true
+	t.Priority = Enum.AnimationPriority.Action3
+	isMovingEmote = true
+	h.WalkSpeed = moveSpeed
+	t:Play(0.25)
+	stopE.Visible = true
+	updateFaceAnimation(true, a)
+	if currentEmoteThread then task.cancel(currentEmoteThread) end
+	currentEmoteThread = task.spawn(function()
+		while ca == t and t.IsPlaying do
+			stop_s(a)
+			task.wait(0.1)
+		end
+	end)
+end
+
+local function addTraversalBtn(name, ids, moveSpeed)
+	local b = ins("TextButton")
+	b.Size = ud2(1, 0, 0, 35)
+	b.BackgroundColor3 = c3(40, 40, 40)
+	b.Text = name
+	b.TextColor3 = c3(255, 255, 255)
+	b.Font = Enum.Font.SourceSans
+	b.TextSize = 16
+	b.Parent = sf
+	b.Name = name
+	b.MouseButton1Click:Connect(function()
+		playTraversalEmote(ids[math.random(1, #ids)], moveSpeed)
+	end)
+	table.insert(emoteButtons, {button = b, name = name})
+end
+
 local function addEmoteBtn(name, id, variations, interval, speed, isCar, isBHop, isSlowMove, isVariationNoMove)
 	local b = ins("TextButton")
 	b.Size = ud2(1, 0, 0, 35)
@@ -2766,6 +2832,12 @@ addEmoteBtn("Pop Emote", IDS.POP_EMOTE_ID)
 addEmoteBtn("Thought I Was Dead", IDS.THOUGHT_I_WAS_DEAD_ID)
 addEmoteBtn("Chaotic Boogie", IDS.CHAOTIC_BOOGIE_ID)
 addEmoteBtn("Parrot Dance", IDS.PARROT_DANCE_ID)
+addEmoteBtn("Jumper Dance", IDS.JUMPER_DANCE_ID)
+addTraversalBtn("Bouncy Walk", {IDS.BOUNCY_WALK_ID}, 8)
+addTraversalBtn("Kazotsky Kick", KAZOTSKY_KICK_IDS, 7)
+addTraversalBtn("Virtual Insanity", {IDS.VIRTUAL_INSANITY_ID}, 3)
+addTraversalBtn("Big Back Bounce", {IDS.BIG_BACK_BOUNCE_ID}, 6)
+addTraversalBtn("Budget Crawl", {IDS.BUDGET_CRAWL_ID}, 7)
 
 -- ============================================================
 -- UI EVENT CONNECTIONS
@@ -2901,71 +2973,243 @@ by.MouseButton1Click:Connect(function()
 end)
 
 -- ============================================================
--- FOOTSTEPS (toggled in settings, OFF by default)
+-- FOOTSTEPS (client-side, sound data embedded, toggled in settings, OFF by default)
 -- ============================================================
-local RepStorage = game:GetService("ReplicatedStorage")
-local FootstepModule = nil
-task.spawn(function()
-	local ok, mod = pcall(function()
-		return require(RepStorage:WaitForChild("module", 10):WaitForChild("FootstepModule", 10))
-	end)
-	if ok then FootstepModule = mod end
-end)
+local FOOTSTEP_SOUNDS = {
+	Bass = {
+		"rbxassetid://9126748907", "rbxassetid://9126748813", "rbxassetid://9126748580",
+		"rbxassetid://9126748691", "rbxassetid://9126748431", "rbxassetid://9126748324",
+		"rbxassetid://9126748239", "rbxassetid://9126748185", "rbxassetid://9126748045",
+		"rbxassetid://9126747958",
+	},
+	Carpet = {
+		"rbxassetid://9126748130", "rbxassetid://9126747861", "rbxassetid://9126747720",
+		"rbxassetid://9126747529", "rbxassetid://9126747412", "rbxassetid://9126747283",
+		"rbxassetid://9126746732", "rbxassetid://9126746837", "rbxassetid://9126747132",
+		"rbxassetid://9126746984", "rbxassetid://9126746598", "rbxassetid://9126746481",
+		"rbxassetid://9126746371", "rbxassetid://9126746291",
+	},
+	Concrete = {
+		"rbxassetid://9126746167", "rbxassetid://9126746098", "rbxassetid://9126745995",
+		"rbxassetid://9126745877", "rbxassetid://9126745774", "rbxassetid://9126745574",
+		"rbxassetid://9126745336", "rbxassetid://9126745241", "rbxassetid://9126745445",
+		"rbxassetid://9126745052", "rbxassetid://9126745141", "rbxassetid://9126745676",
+		"rbxassetid://9126744969", "rbxassetid://9126744894", "rbxassetid://9126744639",
+		"rbxassetid://9126744789", "rbxassetid://9126744481",
+	},
+	Dirt = {
+		"rbxassetid://9126744390", "rbxassetid://9126744718", "rbxassetid://9126744263",
+		"rbxassetid://9126744157", "rbxassetid://9126744066", "rbxassetid://9126744009",
+		"rbxassetid://9126743796", "rbxassetid://9126743938", "rbxassetid://9126743711",
+		"rbxassetid://9126743879", "rbxassetid://9126743613", "rbxassetid://9126743481",
+		"rbxassetid://9126743338", "rbxassetid://9126743086",
+	},
+	Glass = {
+		"rbxassetid://9126742971", "rbxassetid://9126742461", "rbxassetid://9126742875",
+		"rbxassetid://9126742786", "rbxassetid://9126743193", "rbxassetid://9126742680",
+		"rbxassetid://9126742582", "rbxassetid://9126742510",
+	},
+	Grass = {
+		"rbxassetid://9126742396", "rbxassetid://9126741427", "rbxassetid://9126742333",
+		"rbxassetid://9126742215", "rbxassetid://9126742271", "rbxassetid://9126742031",
+		"rbxassetid://9126741934", "rbxassetid://9126742105", "rbxassetid://9126741826",
+		"rbxassetid://9126741594", "rbxassetid://9126741512", "rbxassetid://9126741741",
+		"rbxassetid://9126741674",
+	},
+	Gravel = {
+		"rbxassetid://9126741273", "rbxassetid://9126740393", "rbxassetid://9126741200",
+		"rbxassetid://9126741051", "rbxassetid://9126741128", "rbxassetid://9126740951",
+		"rbxassetid://9126740802", "rbxassetid://9126740724", "rbxassetid://9126740524",
+		"rbxassetid://9126740623",
+	},
+	Ladder = {
+		"rbxassetid://9126740217", "rbxassetid://9126739039", "rbxassetid://9126740133",
+		"rbxassetid://9126739947", "rbxassetid://9126740044", "rbxassetid://9126740305",
+		"rbxassetid://9126739834", "rbxassetid://9126739622", "rbxassetid://9126739505",
+		"rbxassetid://9126739406", "rbxassetid://9126739332", "rbxassetid://9126739229",
+	},
+	Metal_Auto = {
+		"rbxassetid://9126739090", "rbxassetid://9126738967", "rbxassetid://9126738896",
+		"rbxassetid://9126738732", "rbxassetid://9126738543", "rbxassetid://9126738634",
+	},
+	Metal_Chainlink = {
+		"rbxassetid://9126738423", "rbxassetid://9126737791", "rbxassetid://9126738338",
+		"rbxassetid://9126738197", "rbxassetid://9126738113", "rbxassetid://9126738032",
+		"rbxassetid://9126737943", "rbxassetid://9126737853",
+	},
+	Metal_Grate = {
+		"rbxassetid://9126737728", "rbxassetid://9126736554", "rbxassetid://9126737597",
+		"rbxassetid://9126737668", "rbxassetid://9126737506", "rbxassetid://9126737412",
+		"rbxassetid://9126737315", "rbxassetid://9126737212", "rbxassetid://9126736947",
+		"rbxassetid://9126737081", "rbxassetid://9126736863", "rbxassetid://9126736806",
+		"rbxassetid://9126736642", "rbxassetid://9126736721",
+	},
+	Metal_Solid = {
+		"rbxassetid://9126736470", "rbxassetid://9126734921", "rbxassetid://9126736274",
+		"rbxassetid://9126736354", "rbxassetid://9126736186", "rbxassetid://9126736049",
+		"rbxassetid://9126735913", "rbxassetid://9126735734", "rbxassetid://9126735546",
+		"rbxassetid://9126735474", "rbxassetid://9126735265", "rbxassetid://9126735374",
+		"rbxassetid://9126735161", "rbxassetid://9126735028", "rbxassetid://9126735089",
+		"rbxassetid://9126734972",
+	},
+	Mud = {
+		"rbxassetid://9126734842", "rbxassetid://9126734314", "rbxassetid://9126734778",
+		"rbxassetid://9126734710", "rbxassetid://9126734613", "rbxassetid://9126734499",
+		"rbxassetid://9126734365", "rbxassetid://9126734432", "rbxassetid://9126734244",
+	},
+	Rubber = {
+		"rbxassetid://9126734172", "rbxassetid://9126733896", "rbxassetid://9126734560",
+		"rbxassetid://9126734010", "rbxassetid://9126733324", "rbxassetid://9126733766",
+		"rbxassetid://9126733614", "rbxassetid://9126733493",
+	},
+	Sand = {
+		"rbxassetid://9126733118", "rbxassetid://9126733408", "rbxassetid://9126733225",
+		"rbxassetid://9126732675", "rbxassetid://9126732571", "rbxassetid://9126732962",
+		"rbxassetid://9126732457", "rbxassetid://9126732862", "rbxassetid://9126732776",
+		"rbxassetid://9126732334", "rbxassetid://9126732253",
+	},
+	Slosh = {
+		"rbxassetid://10822813850", "rbxassetid://10822813728", "rbxassetid://10822813637",
+		"rbxassetid://10822813572", "rbxassetid://10822813486", "rbxassetid://10822813412",
+	},
+	Snow = {
+		"rbxassetid://9126732128", "rbxassetid://9126731099", "rbxassetid://9126732016",
+		"rbxassetid://9126731951", "rbxassetid://9126731877", "rbxassetid://9126731632",
+		"rbxassetid://9126731493", "rbxassetid://9126731343", "rbxassetid://9126731790",
+		"rbxassetid://9126731243", "rbxassetid://9126731169", "rbxassetid://9126730861",
+	},
+	Tile = {
+		"rbxassetid://9126730713", "rbxassetid://9126730782", "rbxassetid://9126731037",
+		"rbxassetid://9126730980", "rbxassetid://9126730651", "rbxassetid://9126730563",
+		"rbxassetid://9126730279", "rbxassetid://9126730403", "rbxassetid://9126730056",
+		"rbxassetid://9126730172", "rbxassetid://9126729836", "rbxassetid://9126730472",
+		"rbxassetid://9126729938", "rbxassetid://9126729706",
+	},
+	Wood = {
+		"rbxassetid://9126931624", "rbxassetid://9126931515", "rbxassetid://9126931417",
+		"rbxassetid://9126931322", "rbxassetid://9126931699", "rbxassetid://9126931235",
+		"rbxassetid://9126931169", "rbxassetid://9126931026", "rbxassetid://9126930953",
+		"rbxassetid://9126930885", "rbxassetid://9126930789", "rbxassetid://9126930647",
+		"rbxassetid://9126930516", "rbxassetid://9126930598", "rbxassetid://9126930718",
+	},
+}
+
+local FOOTSTEP_MATERIAL_MAP = {
+	[Enum.Material.Slate] = FOOTSTEP_SOUNDS.Concrete,
+	[Enum.Material.Concrete] = FOOTSTEP_SOUNDS.Concrete,
+	[Enum.Material.Brick] = FOOTSTEP_SOUNDS.Concrete,
+	[Enum.Material.Cobblestone] = FOOTSTEP_SOUNDS.Concrete,
+	[Enum.Material.Sandstone] = FOOTSTEP_SOUNDS.Concrete,
+	[Enum.Material.Rock] = FOOTSTEP_SOUNDS.Concrete,
+	[Enum.Material.Basalt] = FOOTSTEP_SOUNDS.Concrete,
+	[Enum.Material.CrackedLava] = FOOTSTEP_SOUNDS.Concrete,
+	[Enum.Material.Asphalt] = FOOTSTEP_SOUNDS.Concrete,
+	[Enum.Material.Limestone] = FOOTSTEP_SOUNDS.Concrete,
+	[Enum.Material.Pavement] = FOOTSTEP_SOUNDS.Concrete,
+
+	[Enum.Material.Plastic] = FOOTSTEP_SOUNDS.Tile,
+	[Enum.Material.Marble] = FOOTSTEP_SOUNDS.Tile,
+	[Enum.Material.Neon] = FOOTSTEP_SOUNDS.Tile,
+	[Enum.Material.Granite] = FOOTSTEP_SOUNDS.Tile,
+
+	[Enum.Material.Wood] = FOOTSTEP_SOUNDS.Wood,
+	[Enum.Material.WoodPlanks] = FOOTSTEP_SOUNDS.Wood,
+
+	[Enum.Material.Water] = FOOTSTEP_SOUNDS.Slosh,
+
+	[Enum.Material.CorrodedMetal] = FOOTSTEP_SOUNDS.Metal_Solid,
+	[Enum.Material.DiamondPlate] = FOOTSTEP_SOUNDS.Metal_Solid,
+	[Enum.Material.Metal] = FOOTSTEP_SOUNDS.Metal_Solid,
+
+	[Enum.Material.Foil] = FOOTSTEP_SOUNDS.Metal_Grate,
+
+	[Enum.Material.Ground] = FOOTSTEP_SOUNDS.Dirt,
+
+	[Enum.Material.Grass] = FOOTSTEP_SOUNDS.Grass,
+	[Enum.Material.LeafyGrass] = FOOTSTEP_SOUNDS.Grass,
+
+	[Enum.Material.Fabric] = FOOTSTEP_SOUNDS.Carpet,
+
+	[Enum.Material.Pebble] = FOOTSTEP_SOUNDS.Gravel,
+
+	[Enum.Material.Snow] = FOOTSTEP_SOUNDS.Snow,
+
+	[Enum.Material.Sand] = FOOTSTEP_SOUNDS.Sand,
+	[Enum.Material.Salt] = FOOTSTEP_SOUNDS.Sand,
+
+	[Enum.Material.Ice] = FOOTSTEP_SOUNDS.Glass,
+	[Enum.Material.Glacier] = FOOTSTEP_SOUNDS.Glass,
+	[Enum.Material.Glass] = FOOTSTEP_SOUNDS.Glass,
+
+	[Enum.Material.SmoothPlastic] = FOOTSTEP_SOUNDS.Rubber,
+	[Enum.Material.ForceField] = FOOTSTEP_SOUNDS.Rubber,
+
+	[Enum.Material.Mud] = FOOTSTEP_SOUNDS.Mud,
+}
+
+local function getFootstepTable(material)
+	return FOOTSTEP_MATERIAL_MAP[material] or FOOTSTEP_SOUNDS.Concrete
+end
+
+local function getRandomFootstep(soundTable)
+	return soundTable[math.random(#soundTable)]
+end
+
+local footstepSound = nil
+
+local function getFootstepSound()
+	local c = lp.Character
+	local rp = c and c:FindFirstChild("HumanoidRootPart")
+	if not rp then return nil end
+	if not footstepSound or footstepSound.Parent ~= rp then
+		footstepSound = ins("Sound")
+		footstepSound.Name = "ForsakenFootstep"
+		footstepSound.Volume = 0.5
+		footstepSound.RollOffMaxDistance = 60
+		footstepSound.Parent = rp
+	end
+	return footstepSound
+end
 
 local function playFootstepSound(h, rp, pitchBase)
-	if not FootstepModule then return end
-	local tbl = FootstepModule:GetTableFromMaterial(h.FloorMaterial)
-	if not tbl then tbl = FootstepModule.SoundIds.Concrete end
-	local snd = ins("Sound")
-	snd.SoundId = FootstepModule:GetRandomSound(tbl)
+	local snd = getFootstepSound()
+	if not snd then return end
+	snd.SoundId = getRandomFootstep(getFootstepTable(h.FloorMaterial))
 	snd.PlaybackSpeed = math.random(pitchBase, pitchBase + 20) / 100
-	snd.Volume = 0.5
-	snd.RollOffMaxDistance = 60
-	snd.Parent = rp
 	snd:Play()
-	ds:AddItem(snd, 3)
 end
 
-local function footstepCooldown(rp)
-	local v1 = math.clamp(math.floor(rp:GetVelocityAtPosition(rp.Position).Magnitude / 5) * 6, 0, 30)
-	return (4 - v1 / 10) * 0.075 + 0.175
-end
+local fsStepTimer = 0
+local fsWasAirborne = false
 
-local fsAccum = 0
-local fsLandedPlayed = false
 rs.RenderStepped:Connect(function(dt)
-	if not footstepsEnabled or not FootstepModule then return end
-	fsAccum = fsAccum + dt
-	if fsAccum < 1 / 60 then return end
-	fsAccum = fsAccum - 1 / 60
+	if not footstepsEnabled then return end
 
 	local c = lp.Character
 	local h = c and c:FindFirstChildOfClass("Humanoid")
 	local rp = c and c:FindFirstChild("HumanoidRootPart")
-	local sv = c and c:FindFirstChild("StatusValues")
-	local cdVal = sv and sv:FindFirstChild("cooldownVal")
-	local crouching = sv and sv:FindFirstChild("Crouching")
-	if not (h and rp and cdVal) or h.Health <= 0 then return end
+	if not (h and rp) or h.Health <= 0 then return end
 
-	if h.MoveDirection.Magnitude > 0 and h.FloorMaterial ~= Enum.Material.Air then
-		local cd = footstepCooldown(rp)
-		if cdVal.Value <= 0 and not (crouching and crouching.Value) then
+	local grounded = h.FloorMaterial ~= Enum.Material.Air
+
+	-- Steps while grounded and moving (faster when sprinting)
+	if grounded and h.MoveDirection.Magnitude > 0 then
+		fsStepTimer = fsStepTimer - dt
+		if fsStepTimer <= 0 then
 			playFootstepSound(h, rp, 90)
-			cdVal.Value = math.floor(cd * 180)
+			fsStepTimer = ir and 0.28 or 0.4
 		end
-	end
-	cdVal.Value = math.clamp(cdVal.Value - 3, 0, 100)
-
-	if cdVal.Value == 0 and h:GetState() == Enum.HumanoidStateType.Jumping and h.FloorMaterial ~= Enum.Material.Air then
-		playFootstepSound(h, rp, 120)
-		fsLandedPlayed = false
+	else
+		fsStepTimer = 0
 	end
 
-	if h:GetState() == Enum.HumanoidStateType.Landed and h.FloorMaterial ~= Enum.Material.Air and not fsLandedPlayed then
+	-- Landing sound when touching the ground again
+	if grounded and fsWasAirborne then
 		playFootstepSound(h, rp, 90)
-		fsLandedPlayed = true
 	end
+	fsWasAirborne = not grounded
 end)
+
 
 -- ============================================================
 -- MAIN SCRIPT
