@@ -61,7 +61,7 @@ local IDS = {
 	BLUE_SHIRT_STURDY_ID = "rbxassetid://76892786020048",
 	GANGNAM_STYLE_ID = "rbxassetid://118644064755644",
 	STURDY_ID = "rbxassetid://119641433612039",
-	AVGN_ID = "rbxassetid://73556554187770",
+	AVGN_ID = "rbxassetid://92548596615274",
 	TOMODACHI_ID = "rbxassetid://86377688970477",
 	BOUNCE_DANCE_ID = "rbxassetid://111272262660539",
 	SHOWADO_ID = "rbxassetid://118305787208808",
@@ -429,7 +429,7 @@ local IDS = {
 	LATE_NIGHT_SHUFFLE_ID = "rbxassetid://127744968066540",
 	PIKU_DANCE_ID = "rbxassetid://121530643689363",
 	TRIP_OUT_ID = "rbxassetid://139805351843019",
-	FAZBEAR_DANCE_ID = "rbxassetid://90395099017767",
+	FAZBEAR_DANCE_ID = "rbxassetid://84633562531900",
 	MONITO_RING_ID = "rbxassetid://119818376516492",
 	ITS_LIKE_IM_NOT_HERE_ID = "rbxassetid://130731157770034",
 	IN_HA_MOOD_ID = "rbxassetid://105892486621561",
@@ -471,7 +471,7 @@ local IDS = {
 	TF2_ENGINEER_DANCE_ID = "rbxassetid://109429799473549",
 	CELEBRATE_ME_ID = "rbxassetid://81311407309309",
 	SPONGEBOB_ID = "rbxassetid://125881021254968",
-	NERVY_ID = "rbxassetid://93702213655191",
+	NERVY_ID = "rbxassetid://120519313217150",
 	MACHINE_LOVE_ID = "rbxassetid://99629974753460",
 	LEFT_RIGHT_ID = "rbxassetid://78139080581827",
 	HEADBOP_ID = "rbxassetid://105571492055766",
@@ -481,6 +481,18 @@ local IDS = {
 	THOUGHT_I_WAS_DEAD_ID = "rbxassetid://75969612057689",
 	CHAOTIC_BOOGIE_ID = "rbxassetid://97525997977847",
 	PARROT_DANCE_ID = "rbxassetid://101810746304426",
+	-- Husser
+	HUSSER_IDLE_ID = "rbxassetid://118252499302572",
+	HUSSER_IDLE_VARIANT_ID = "rbxassetid://78490727619143",
+	HUSSER_WALK_ID = "rbxassetid://122786881177777",
+	HUSSER_RUN_ID = "rbxassetid://109388303291478",
+	-- New emotes
+	NUMBER_ID = "rbxassetid://121590430279344",
+	SMELL_TEST_ID = "rbxassetid://116189894303329",
+	CLAPPING_CAT_ID = "rbxassetid://89941490164144",
+	HEAVEN_KNOWS_ID = "rbxassetid://100127958718548",
+	HELICOPTER_SPIN_ID = "rbxassetid://121036405068811",
+	R6_JAMAL_DANCE_ID = "rbxassetid://101759458644002",
 	JUMPER_DANCE_ID = "rbxassetid://86382949901164",
 	BOUNCY_WALK_ID = "rbxassetid://129111459926370",
 	VIRTUAL_INSANITY_ID = "rbxassetid://106312438810194",
@@ -547,6 +559,7 @@ local IDLE_VARIANTS = {
 	[IDS.SURVIVOR_R6_IDLE_ID] = IDS.SURVIVOR_R6_IDLE_VARIANT_ID,
 	[IDS.DOORS_IDLE_ID] = IDS.DOORS_IDLE_VARIANT_ID,
 	[IDS.ADMIN_NOLI_IDLE_ID] = IDS.ADMIN_NOLI_IDLE_VARIANT_ID,
+	[IDS.HUSSER_IDLE_ID] = IDS.HUSSER_IDLE_VARIANT_ID,
 }
 
 -- ============================================================
@@ -644,6 +657,7 @@ local ANIM_LIBRARY = {
 		{ name = "Survivor R6", id = IDS.SURVIVOR_R6_IDLE_ID },
 		{ name = "Doors (Foundation)", id = IDS.DOORS_IDLE_ID },
 		{ name = "Admin Noli", id = IDS.ADMIN_NOLI_IDLE_ID },
+		{ name = "Husser", id = IDS.HUSSER_IDLE_ID },
 	},
 	walk = {
 		{ name = "Default", id = "rbxassetid://79415540894036" },
@@ -714,6 +728,7 @@ local ANIM_LIBRARY = {
 		{ name = "Survivor R6", id = IDS.SURVIVOR_R6_WALK_ID },
 		{ name = "Doors (Foundation)", id = IDS.DOORS_WALK_ID },
 		{ name = "Admin Noli", id = IDS.ADMIN_NOLI_WALK_ID },
+		{ name = "Husser", id = IDS.HUSSER_WALK_ID },
 	},
 	run = {
 		{ name = "Default", id = "rbxassetid://108891884872744" },
@@ -793,6 +808,7 @@ local ANIM_LIBRARY = {
 		{ name = "Survivor R6", id = IDS.SURVIVOR_R6_RUN_ID, speed = 1.2 },
 		{ name = "Doors (Foundation)", id = IDS.DOORS_RUN_ID, speed = 1.3 },
 		{ name = "Admin Noli", id = IDS.ADMIN_NOLI_RUN_ID, speed = 1 },
+		{ name = "Husser", id = IDS.HUSSER_RUN_ID, speed = 1.6 },
 	},
 }
 
@@ -1183,6 +1199,14 @@ makeDraggable(ulb, ulb)
 -- ============================================================
 -- EMOTE MENU
 -- ============================================================
+local emoteButtons = {}
+
+-- ============================================================
+-- EMOTE WHEEL
+-- ============================================================
+-- ============================================================
+-- EMOTE MENU
+-- ============================================================
 ef = ins("Frame")
 ef.Name = "EmoteMenu"
 ef.Size = ud2(0, 300, 0, 550)
@@ -1566,6 +1590,10 @@ local function addLogEntry(title, text, color)
 	textLabel.Parent = padding
 end
 
+addLogEntry("🆕 v4.0 - Original Emote Menu Restored", "Removed the emote wheel and brought back the original searchable emote list", c3(100, 255, 200))
+addLogEntry("🆕 v3.9 - Emote Wheel Redesign", "Emote wheel is now a ring with 8 slots around a center name\nEach slot shows its own copy of your character playing the emote\nVariant emotes cycle through their variants every 6 seconds", c3(100, 255, 200))
+addLogEntry("🆕 v3.8 - Emote Wheel", "Emote menu is now a wheel: 8 emotes per page with a live character preview\nVariant emotes cycle their preview every 6 seconds\nSearch, page arrows, and number keys 1-8 (play the matching slot)", c3(100, 255, 200))
+addLogEntry("🆕 v3.9 - Husser Pack + New Emotes", "Added Husser pack (idle with variant, walk, run; run speed 1.6)\nUpdated AVGN, Fazbear Dance, and Nervy emote IDs\nAdded Number, Smell Test, Clapping Cat, Heaven Knows, Helicopter Spin, R6 Jamal Dance emotes", c3(100, 255, 200))
 addLogEntry("🆕 v3.7 - Noli / John Doe Updates + Admin Noli", "Updated Noli and John Doe idle, walk, and run IDs (Noli run speed 1.5, John Doe run speed 1.3)\nAdded Admin Noli pack (idle with variant, walk, run)", c3(100, 255, 200))
 addLogEntry("🆕 v3.6 - Traversal Emotes", "Added Bouncy Walk, Kazotsky Kick, Virtual Insanity, Big Back Bounce, Budget Crawl (move you forward while playing)\nAdded Jumper Dance emote", c3(100, 255, 200))
 addLogEntry("🆕 v3.4 - Survivor R6 + Doors Packs, Settings Toggles", "Added Survivor R6 and Doors (Foundation) packs\nAdded 8 new emotes\nAdded Reverse Backwards Anims setting (walk/run)\nAdded Directional Tilt and Footsteps toggles\nFootsteps now fully client-side with sound data embedded", c3(100, 255, 200))
@@ -2553,7 +2581,6 @@ end
 -- ============================================================
 -- EMOTE BUTTONS
 -- ============================================================
-local emoteButtons = {}
 
 -- ============================================================
 -- TRAVERSAL EMOTES (move you forward while playing, at a fixed WalkSpeed)
@@ -2605,6 +2632,35 @@ local function addTraversalBtn(name, ids, moveSpeed)
 		playTraversalEmote(ids[math.random(1, #ids)], moveSpeed)
 	end)
 	table.insert(emoteButtons, {button = b, name = name})
+end
+
+local function playBHopEmote(id, speed)
+	local c = lp.Character
+	local h = c and c:FindFirstChildOfClass("Humanoid")
+	local a = h and h:FindFirstChildOfClass("Animator")
+	if not a then return end
+	clearCa()
+	ef.Visible = false
+	stop_s(a)
+	local t = loadAnim(a, id)
+	ca = t
+	t.Looped = true
+	t.Priority = Enum.AnimationPriority.Action3
+	isMovingEmote = true
+	h.WalkSpeed = 17
+	t:Play(0.25)
+	if speed then
+		t:AdjustSpeed(speed)
+	end
+	stopE.Visible = true
+	updateFaceAnimation(true, a)
+	if currentEmoteThread then task.cancel(currentEmoteThread) end
+	currentEmoteThread = task.spawn(function()
+		while ca == t and t.IsPlaying do
+			stop_s(a)
+			task.wait(0.1)
+		end
+	end)
 end
 
 local function addEmoteBtn(name, id, variations, interval, speed, isCar, isBHop, isSlowMove, isVariationNoMove)
@@ -2833,6 +2889,12 @@ addEmoteBtn("Thought I Was Dead", IDS.THOUGHT_I_WAS_DEAD_ID)
 addEmoteBtn("Chaotic Boogie", IDS.CHAOTIC_BOOGIE_ID)
 addEmoteBtn("Parrot Dance", IDS.PARROT_DANCE_ID)
 addEmoteBtn("Jumper Dance", IDS.JUMPER_DANCE_ID)
+addEmoteBtn("Number", IDS.NUMBER_ID)
+addEmoteBtn("Smell Test", IDS.SMELL_TEST_ID)
+addEmoteBtn("Clapping Cat", IDS.CLAPPING_CAT_ID)
+addEmoteBtn("Heaven Knows", IDS.HEAVEN_KNOWS_ID)
+addEmoteBtn("Helicopter Spin", IDS.HELICOPTER_SPIN_ID)
+addEmoteBtn("R6 Jamal Dance", IDS.R6_JAMAL_DANCE_ID)
 addTraversalBtn("Bouncy Walk", {IDS.BOUNCY_WALK_ID}, 8)
 addTraversalBtn("Kazotsky Kick", KAZOTSKY_KICK_IDS, 7)
 addTraversalBtn("Virtual Insanity", {IDS.VIRTUAL_INSANITY_ID}, 3)
