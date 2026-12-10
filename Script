@@ -34,7 +34,7 @@ local IDS = {
 	E1_ID = "rbxassetid://76389296606994",
 	C_ID = "rbxassetid://126452924444711",
 	H_ID = "rbxassetid://74100161379681",
-	BU_ID = "rbxassetid://88570432473654",
+	BU_ID = "rbxassetid://91522311894658",
 	MM_ID = "rbxassetid://93998638971828",
 	S3_ID = "rbxassetid://111993447655346",
 	CD_ID = "rbxassetid://102908521825429",
@@ -455,8 +455,8 @@ local IDS = {
 	MAJI_ID = "rbxassetid://85679985671598",
 	CALL_MY_NAME_ID = "rbxassetid://104848080410945",
 	WORK_TO_THE_BEAT_ID = "rbxassetid://107687316148408",
-	LETS_GROOVE_VAR1_ID = "rbxassetid://95585866234915",
-	LETS_GROOVE_VAR2_ID = "rbxassetid://94275453368628",
+	LETS_GROOVE_VAR1_ID = "rbxassetid://128387966782009",
+	LETS_GROOVE_VAR2_ID = "rbxassetid://70515011794882",
 	LORD_VERITY_ID = "rbxassetid://138590353960942",
 	DYNAMIC_SHUFFLE_ID = "rbxassetid://95766159476079",
 	STARTING_PRANCE_ID = "rbxassetid://116168139592282",
@@ -498,6 +498,9 @@ local IDS = {
 	WALLY_WEST_ID = "rbxassetid://88740719567065",
 	HAKARI_DANCE_ID = "rbxassetid://78379925908195",
 	WISH_NLE_ID = "rbxassetid://82501710348206",
+	LOST_IN_PARADISE_ID = "rbxassetid://79664884985828",
+	CHICKEN_DANCE_ID = "rbxassetid://76466687092436",
+	KHALED_ID = "rbxassetid://133848865475825",
 	JUMPER_DANCE_ID = "rbxassetid://86382949901164",
 	BOUNCY_WALK_ID = "rbxassetid://129111459926370",
 	VIRTUAL_INSANITY_ID = "rbxassetid://106312438810194",
@@ -1286,11 +1289,28 @@ local EMOTE_SONGS = {
 	WishNLE = { file = "Countingbands.mp3", url = EMOTE_SONG_BASE .. "Countingbands.mp3.mpeg" },
 	Yoinky = { file = "Yoinky_Sploinky_emote.mp3", url = EMOTE_SONG_BASE .. "FORSAKEN%20OST%20-%20Yoinky%20Sploinky%20emote.mp3" },
 	Marmelade = { file = "Marmelade_Forsaken_Emote.mp3", url = EMOTE_SONG_BASE .. "Marmelade_dream_-_Forsaken_Emote.mp3.mpeg" },
+	LostInParadise1 = { file = "LostinParadise.mp3", url = EMOTE_SONG_BASE .. "LostinParadise.mp3.mpeg" },
+	LostInParadise2 = { file = "LostInParadiseVariant2.mp3", url = EMOTE_SONG_BASE .. "LostInParadiseVariant2.mp3.mpeg" },
+	BagUp = { file = "BagUpEmote.mp3", url = EMOTE_SONG_BASE .. "BagUpEmote.mp3.mpeg" },
+	Conga = { file = "CongaEmote.mp3", url = EMOTE_SONG_BASE .. "CongaEmote.mp3.mpeg" },
+	Bhop1 = { file = "Bhopping_InGame.wav", url = EMOTE_SONG_BASE .. "Bhopping_InGame.wav" },
+	Bhop2 = { file = "Bhopping_Raw.wav", url = EMOTE_SONG_BASE .. "Bhopping_Raw.wav" },
+	OneyFriends1 = { file = "EmoteWithFriends.mp3", url = EMOTE_SONG_BASE .. "EmoteWithFriends.mp3.mpeg" },
+	OneyFriends2 = { file = "Withfriendsalt.mp3", url = EMOTE_SONG_BASE .. "Withfriendsalt.mp3.mpeg" },
+	ChickenDance = { file = "ChickenDanceEmote.mp3", url = EMOTE_SONG_BASE .. "ChickenDanceEmote.mp3.mpeg" },
+	Khaled = { file = "KhaledEmote.mp3", url = EMOTE_SONG_BASE .. "KhaledEmote.mp3.mpeg" },
 	LetsGroove = { file = "Lets_Groove_JJS.mp3", url = EMOTE_SONG_BASE .. "Let's%20Groove%20-%20JJS%20Emote%20OST.mp3" },
 }
 -- Emotes with their own song (everything else uses the placeholder)
 local EMOTE_SONG_MAP = {
-	["Tear"] = "Fear",
+	["Fear"] = "Fear",
+	["Bag Up"] = "BagUp",
+	["Conga!"] = "Conga",
+	["B-hop"] = { "Bhop1", "Bhop2" },
+	["OneyPlayz"] = { "OneyFriends1", "OneyFriends2" },
+	["LOST IN PARADISE"] = { "LostInParadise1", "LostInParadise2" },
+	["Chicken Dance"] = "ChickenDance",
+	["Khaled"] = "Khaled",
 	["Jamal Dance"] = "Jamal",
 	["R6 Jamal Dance"] = "Jamal",
 	["Parrot Dance"] = { "Parrot", "ParrotTheme1", "ParrotTheme2" },
@@ -1323,7 +1343,7 @@ end
 -- Only accept data that really is an audio file (rejects GitHub 404 pages and other HTML)
 local function looksLikeAudio(data)
 	if not data or #data < 1000 then return false end
-	return data:sub(1, 4) == "OggS" or data:sub(1, 3) == "ID3" or data:byte(1) == 255
+	return data:sub(1, 4) == "OggS" or data:sub(1, 4) == "RIFF" or data:sub(1, 3) == "ID3" or data:byte(1) == 255
 end
 
 -- Downloads a song once into the workspace folder, then returns its asset path
@@ -1730,15 +1750,13 @@ local function addLogEntry(title, text, color)
 	textLabel.Parent = padding
 end
 
-addLogEntry("🆕 v4.0 - Original Emote Menu Restored", "Removed the emote wheel and brought back the original searchable emote list", c3(100, 255, 200))
-addLogEntry("🆕 v3.9 - Emote Wheel Redesign", "Emote wheel is now a ring with 8 slots around a center name\nEach slot shows its own copy of your character playing the emote\nVariant emotes cycle through their variants every 6 seconds", c3(100, 255, 200))
-addLogEntry("🆕 v3.8 - Emote Wheel", "Emote menu is now a wheel: 8 emotes per page with a live character preview\nVariant emotes cycle their preview every 6 seconds\nSearch, page arrows, and number keys 1-8 (play the matching slot)", c3(100, 255, 200))
-addLogEntry("🆕 v4.1 - Emote Songs + New Emotes", "Added songs for Parrot Dance (3 variants), I CAME TO GROOVE (2 variants), Wally West, It's Like I'm Not Here, Assumptions (2 variants), Pop Data Thang, Hakari Dance, WISH NLE, Springtrap Sturdy, Dancing With Your Eyes Closed, Lets Groove\nUpdated I CAME TO GROOVE (speed 1) and Springtrap Sturdy IDs\nAdded Wally West (traversal, speed 16), Hakari Dance, and WISH NLE emotes", c3(100, 255, 200))
-addLogEntry("🆕 v4.0 - Emote Music + Tear", "Added Emote Music setting (OFF by default), songs download once into the ForsakenEmoteSongs workspace folder\nAdded Tear emote", c3(100, 255, 200))
-addLogEntry("🆕 v3.9 - Husser Pack + New Emotes", "Added Husser pack (idle with variant, walk, run; run speed 1.6)\nUpdated AVGN, Fazbear Dance, and Nervy emote IDs\nAdded Number, Smell Test, Clapping Cat, Heaven Knows, Helicopter Spin, R6 Jamal Dance emotes", c3(100, 255, 200))
-addLogEntry("🆕 v3.7 - Noli / John Doe Updates + Admin Noli", "Updated Noli and John Doe idle, walk, and run IDs (Noli run speed 1.5, John Doe run speed 1.3)\nAdded Admin Noli pack (idle with variant, walk, run)", c3(100, 255, 200))
-addLogEntry("🆕 v3.6 - Traversal Emotes", "Added Bouncy Walk, Kazotsky Kick, Virtual Insanity, Big Back Bounce, Budget Crawl (move you forward while playing)\nAdded Jumper Dance emote", c3(100, 255, 200))
-addLogEntry("🆕 v3.4 - Survivor R6 + Doors Packs, Settings Toggles", "Added Survivor R6 and Doors (Foundation) packs\nAdded 8 new emotes\nAdded Reverse Backwards Anims setting (walk/run)\nAdded Directional Tilt and Footsteps toggles\nFootsteps now fully client-side with sound data embedded", c3(100, 255, 200))
+addLogEntry("🆕 v4.2 - New Emotes and Song Updates", "Added LOST IN PARADISE (2 song variants), Chicken Dance, and Khaled (speed 2)\nUpdated Bag Up animation, Lets Groove variants, and the Conga, B-hop, and OneyPlayz songs\nRenamed Tear to Fear", c3(100, 255, 200))
+addLogEntry("🆕 v4.1 - Song Variants and New Emotes", "Songs for Parrot Dance, I CAME TO GROOVE, Assumptions, and more emotes, some with variants\nAdded Wally West (traversal, speed 16), Hakari Dance, and WISH NLE\nI CAME TO GROOVE speed set to 1, Springtrap Sturdy animation updated", c3(100, 255, 200))
+addLogEntry("🆕 v4.0 - Emote Music", "Added Emote Music setting (OFF by default), plays songs from your character\nSongs download once into the ForsakenEmoteSongs workspace folder\nAdded Tear emote", c3(100, 255, 200))
+addLogEntry("🆕 v3.9 - Husser Pack and New Emotes", "Added Husser pack (idle with variant, walk, run; run speed 1.6)\nUpdated AVGN, Fazbear Dance, and Nervy emotes\nAdded Number, Smell Test, Clapping Cat, Heaven Knows, Helicopter Spin, R6 Jamal Dance", c3(100, 255, 200))
+addLogEntry("🆕 v3.7 - Noli, John Doe, and Admin Noli", "Updated Noli and John Doe animations (Noli run speed 1.5, John Doe run speed 1.3)\nAdded Admin Noli pack (idle with variant, walk, run; run speed 1)", c3(100, 255, 200))
+addLogEntry("🆕 v3.6 - Traversal Emotes", "Added Bouncy Walk, Kazotsky Kick, Virtual Insanity, Big Back Bounce, and Budget Crawl\nTraversal emotes move you forward while they play\nAdded Jumper Dance", c3(100, 255, 200))
+addLogEntry("🆕 v3.4 - Survivor R6 and Doors Packs", "Added Survivor R6 and Doors (Foundation) packs\nAdded 8 new emotes\nAdded Reverse Backwards Anims setting (walk and run)\nAdded Footsteps setting (client-side, OFF by default)", c3(100, 255, 200))
 addLogEntry("🆕 v3.3 - BBN Pack + Injured Idle Variant Fix", "Added BBN animation pack (Idle, Walk, Run; run speed 1)\nFixed injured idle variants never playing (missing from variant map)\nFixed nil-reference errors on LOG, Hide HUD, and max stamina box", c3(100, 255, 200))
 addLogEntry("🆕 v3.2 - Idle Variant Timing Restored", "Reverted the Roblox-style 50/50 idle variant randomization.\n\nNew behavior:\n• Stand still for 7–8 seconds → idle variant plays\n• Variant plays for 6–7 seconds, then stops\n• Returns to the primary idle\n• Repeats while continuously idle", c3(255, 220, 100))
 addLogEntry("🆕 v3.1 - New Packs + Emotes", "Added Helper Bot, R6 Modern v2, R6 Jolly, R6 Modernized v2, GTA V Male packs\nAdded SpongBob, Nervy, Machine Love emotes", c3(100, 255, 200))
@@ -3039,9 +3057,12 @@ addEmoteBtn("Clapping Cat", IDS.CLAPPING_CAT_ID)
 addEmoteBtn("Heaven Knows", IDS.HEAVEN_KNOWS_ID)
 addEmoteBtn("Helicopter Spin", IDS.HELICOPTER_SPIN_ID)
 addEmoteBtn("R6 Jamal Dance", IDS.R6_JAMAL_DANCE_ID)
-addEmoteBtn("Tear", nil, {IDS.TEAR_1_ID, IDS.TEAR_2_ID}, 4, nil, false, false, false, true)
+addEmoteBtn("Fear", nil, {IDS.TEAR_1_ID, IDS.TEAR_2_ID}, 4, nil, false, false, false, true)
 addEmoteBtn("Hakari Dance", IDS.HAKARI_DANCE_ID)
 addEmoteBtn("WISH NLE", IDS.WISH_NLE_ID)
+addEmoteBtn("LOST IN PARADISE", IDS.LOST_IN_PARADISE_ID)
+addEmoteBtn("Chicken Dance", IDS.CHICKEN_DANCE_ID)
+addEmoteBtn("Khaled", IDS.KHALED_ID, nil, nil, 2)
 addTraversalBtn("Wally West", {IDS.WALLY_WEST_ID}, 16)
 addTraversalBtn("Bouncy Walk", {IDS.BOUNCY_WALK_ID}, 8)
 addTraversalBtn("Kazotsky Kick", KAZOTSKY_KICK_IDS, 7)
