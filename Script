@@ -1299,11 +1299,19 @@ local EMOTE_SONGS = {
 	OneyFriends2 = { file = "Withfriendsalt.mp3", url = EMOTE_SONG_BASE .. "Withfriendsalt.mp3.mpeg" },
 	ChickenDance = { file = "ChickenDanceEmote.mp3", url = EMOTE_SONG_BASE .. "ChickenDanceEmote.mp3.mpeg" },
 	Khaled = { file = "KhaledEmote.mp3", url = EMOTE_SONG_BASE .. "KhaledEmote.mp3.mpeg" },
+	PrinceOfEgypt = { file = "PrinceofEgipt.mp3", url = EMOTE_SONG_BASE .. "PrinceofEgipt.mp3.mpeg" },
+	AuraMonster = { file = "AuraMonster.mp3", url = EMOTE_SONG_BASE .. "AURA%20MONSTER%20-%20JJS%20Emote%20OST.mp3" },
+	AVGN = { file = "AVGNDance.mp3", url = EMOTE_SONG_BASE .. "AVGN%20DANCE%20%20FORSAKEN%20ANIMATION.mp3" },
+	VirtualInsanity = { file = "Virtual_Insanity_Emote.mp3", url = EMOTE_SONG_BASE .. "Virtual_Insanity_Emote.mp3.mpeg" },
 	LetsGroove = { file = "Lets_Groove_JJS.mp3", url = EMOTE_SONG_BASE .. "Let's%20Groove%20-%20JJS%20Emote%20OST.mp3" },
 }
 -- Emotes with their own song (everything else uses the placeholder)
 local EMOTE_SONG_MAP = {
 	["Fear"] = "Fear",
+	["Prince of Egypt"] = "PrinceOfEgypt",
+	["Aura Monster"] = "AuraMonster",
+	["AVGN"] = "AVGN",
+	["Virtual Insanity"] = "VirtualInsanity",
 	["Bag Up"] = "BagUp",
 	["Conga!"] = "Conga",
 	["B-hop"] = { "Bhop1", "Bhop2" },
@@ -1750,6 +1758,7 @@ local function addLogEntry(title, text, color)
 	textLabel.Parent = padding
 end
 
+addLogEntry("🆕 v4.3 - Lost in Paradise Traversal and More Songs", "LOST IN PARADISE is now a traversal emote (moves you forward at WalkSpeed 7)\nAdded songs for Prince of Egypt, Aura Monster, AVGN, and Virtual Insanity", c3(100, 255, 200))
 addLogEntry("🆕 v4.2 - New Emotes and Song Updates", "Added LOST IN PARADISE (2 song variants), Chicken Dance, and Khaled (speed 2)\nUpdated Bag Up animation, Lets Groove variants, and the Conga, B-hop, and OneyPlayz songs\nRenamed Tear to Fear", c3(100, 255, 200))
 addLogEntry("🆕 v4.1 - Song Variants and New Emotes", "Songs for Parrot Dance, I CAME TO GROOVE, Assumptions, and more emotes, some with variants\nAdded Wally West (traversal, speed 16), Hakari Dance, and WISH NLE\nI CAME TO GROOVE speed set to 1, Springtrap Sturdy animation updated", c3(100, 255, 200))
 addLogEntry("🆕 v4.0 - Emote Music", "Added Emote Music setting (OFF by default), plays songs from your character\nSongs download once into the ForsakenEmoteSongs workspace folder\nAdded Tear emote", c3(100, 255, 200))
@@ -3060,7 +3069,7 @@ addEmoteBtn("R6 Jamal Dance", IDS.R6_JAMAL_DANCE_ID)
 addEmoteBtn("Fear", nil, {IDS.TEAR_1_ID, IDS.TEAR_2_ID}, 4, nil, false, false, false, true)
 addEmoteBtn("Hakari Dance", IDS.HAKARI_DANCE_ID)
 addEmoteBtn("WISH NLE", IDS.WISH_NLE_ID)
-addEmoteBtn("LOST IN PARADISE", IDS.LOST_IN_PARADISE_ID)
+addTraversalBtn("LOST IN PARADISE", {IDS.LOST_IN_PARADISE_ID}, 7)
 addEmoteBtn("Chicken Dance", IDS.CHICKEN_DANCE_ID)
 addEmoteBtn("Khaled", IDS.KHALED_ID, nil, nil, 2)
 addTraversalBtn("Wally West", {IDS.WALLY_WEST_ID}, 16)
